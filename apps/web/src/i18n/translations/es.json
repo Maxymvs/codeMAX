@@ -7792,7 +7792,10 @@
   "5e26a7ec14a66804": ["¿Eliminar el hilo \"", ["title"], "\"?"],
   "58be89b53188dea6": "Esto borra de forma permanente el historial de conversación de este hilo.",
   "2713f967f437f01d": "No se pudo eliminar el hilo",
-  "2a75a0477e58f02c": ["Proyectos: ", ["projects"]],
+  "c3bd16d4c0f73556": ["Opciones de vista, proyectos: ", ["projects"]],
+  "01bf8abbf9409627": "Opciones de vista",
+  "280e28513e6f319c": "Todos",
+  "7e5f9855229b84bc": [["project"], " +", ["count"]],
   "985e9f1dac7c604e": "Buscar proyectos",
   "c5411f9b4e5753a8": "Buscar proyectos...",
   "a39800db88f2d5c6": ["Ajustes del proyecto ", ["project"]],
@@ -21236,6 +21239,8 @@
       "v": "v"
     }
   ],
+  "7bc860e0e3025f5d": "Agrupar por",
+  "3da5b37c0ca3a403": "Ordenar por",
   "bd552766bcbbe3b3": "App de escritorio",
   "d34613bf880c6c24": "Nada que actualizar",
   "9f1635a2f4fa4dad": [
@@ -21323,6 +21328,11 @@
   "3d9a2f6b9c114039": "Proveedores",
   "f4baf8deafbb227d": "Omitido",
   "f938bb483eb3d189": "se reinicia el último",
+  "089a84d964b2ab18": "Estado",
+  "34f87b0068f50418": "Proyecto",
+  "1c5d9fbabed2d7c2": "Última actualización",
+  "aea278da1a1294fc": "Fecha de creación",
+  "389510f5a65f220c": "Manual",
   "c7a96a282279387e": "actualiza T3 Code en ese equipo",
   "4a537961b4c9ed6d": "sin conexión",
   "b65827a0bb2842d9": "requiere una actualización manual",
