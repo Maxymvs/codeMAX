@@ -7854,7 +7854,10 @@
   "5e26a7ec14a66804": ["Thread „", ["title"], "“ löschen?"],
   "58be89b53188dea6": "Dadurch wird der Gesprächsverlauf dieses Threads dauerhaft gelöscht.",
   "2713f967f437f01d": "Thread konnte nicht gelöscht werden",
-  "2a75a0477e58f02c": ["Projekte: ", ["projects"]],
+  "c3bd16d4c0f73556": ["Ansichtsoptionen, Projekte: ", ["projects"]],
+  "01bf8abbf9409627": "Ansichtsoptionen",
+  "280e28513e6f319c": "Alle",
+  "7e5f9855229b84bc": [["project"], " +", ["count"]],
   "985e9f1dac7c604e": "Projekte durchsuchen",
   "c5411f9b4e5753a8": "Projekte durchsuchen...",
   "a39800db88f2d5c6": ["Projekteinstellungen für ", ["project"]],
@@ -21318,6 +21321,8 @@
       "v": "v"
     }
   ],
+  "7bc860e0e3025f5d": "Gruppieren nach",
+  "3da5b37c0ca3a403": "Sortieren nach",
   "bd552766bcbbe3b3": "Desktop-App",
   "d34613bf880c6c24": "Nichts zu aktualisieren",
   "9f1635a2f4fa4dad": [
@@ -21403,6 +21408,11 @@
   "3d9a2f6b9c114039": "Anbieter",
   "f4baf8deafbb227d": "Übersprungen",
   "f938bb483eb3d189": "startet zuletzt neu",
+  "089a84d964b2ab18": "Status",
+  "34f87b0068f50418": "Projekt",
+  "1c5d9fbabed2d7c2": "Zuletzt aktualisiert",
+  "aea278da1a1294fc": "Erstellungsdatum",
+  "389510f5a65f220c": "Manuell",
   "c7a96a282279387e": "T3 Code auf diesem Rechner aktualisieren",
   "4a537961b4c9ed6d": "nicht verbunden",
   "b65827a0bb2842d9": "erfordert manuelles Update",

@@ -7792,7 +7792,10 @@
   "5e26a7ec14a66804": ["Excluir a thread \"", ["title"], "\"?"],
   "58be89b53188dea6": "Isso apaga permanentemente o histórico de conversa desta thread.",
   "2713f967f437f01d": "Falha ao excluir a thread",
-  "2a75a0477e58f02c": ["Projetos: ", ["projects"]],
+  "c3bd16d4c0f73556": ["Opções de exibição, projetos: ", ["projects"]],
+  "01bf8abbf9409627": "Opções de exibição",
+  "280e28513e6f319c": "Todos",
+  "7e5f9855229b84bc": [["project"], " +", ["count"]],
   "985e9f1dac7c604e": "Pesquisar projetos",
   "c5411f9b4e5753a8": "Pesquisar projetos...",
   "a39800db88f2d5c6": ["Configurações do projeto ", ["project"]],
@@ -21264,6 +21267,8 @@
       "v": "v"
     }
   ],
+  "7bc860e0e3025f5d": "Agrupar por",
+  "3da5b37c0ca3a403": "Ordenar por",
   "bd552766bcbbe3b3": "App desktop",
   "d34613bf880c6c24": "Nada para atualizar",
   "9f1635a2f4fa4dad": [
@@ -21349,6 +21354,11 @@
   "3d9a2f6b9c114039": "Provedores",
   "f4baf8deafbb227d": "Ignorado",
   "f938bb483eb3d189": "reinicia por último",
+  "089a84d964b2ab18": "Status",
+  "34f87b0068f50418": "Projeto",
+  "1c5d9fbabed2d7c2": "Última atualização",
+  "aea278da1a1294fc": "Data de criação",
+  "389510f5a65f220c": "Manual",
   "c7a96a282279387e": "atualize o T3 Code nessa máquina",
   "4a537961b4c9ed6d": "não conectado",
   "b65827a0bb2842d9": "precisa de atualização manual",

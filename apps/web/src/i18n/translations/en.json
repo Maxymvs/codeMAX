@@ -7653,7 +7653,10 @@
   "5e26a7ec14a66804": ["Delete thread \"", ["title"], "\"?"],
   "58be89b53188dea6": "This permanently clears conversation history for this thread.",
   "2713f967f437f01d": "Failed to delete thread",
-  "2a75a0477e58f02c": ["Projects: ", ["projects"]],
+  "c3bd16d4c0f73556": ["View options, projects: ", ["projects"]],
+  "01bf8abbf9409627": "View options",
+  "280e28513e6f319c": "All",
+  "7e5f9855229b84bc": [["project"], " +", ["count"]],
   "985e9f1dac7c604e": "Search projects",
   "c5411f9b4e5753a8": "Search projects...",
   "a39800db88f2d5c6": ["Project settings for ", ["project"]],
@@ -20975,6 +20978,8 @@
       "v": "v"
     }
   ],
+  "7bc860e0e3025f5d": "Group by",
+  "3da5b37c0ca3a403": "Sort by",
   "bd552766bcbbe3b3": "Desktop app",
   "d34613bf880c6c24": "Nothing to update",
   "9f1635a2f4fa4dad": [
@@ -21057,6 +21062,11 @@
   "3d9a2f6b9c114039": "Providers",
   "f4baf8deafbb227d": "Skipped",
   "f938bb483eb3d189": "restarts last",
+  "089a84d964b2ab18": "Status",
+  "34f87b0068f50418": "Project",
+  "1c5d9fbabed2d7c2": "Last updated",
+  "aea278da1a1294fc": "Created",
+  "389510f5a65f220c": "Manual",
   "c7a96a282279387e": "update T3 Code on that machine",
   "4a537961b4c9ed6d": "not connected",
   "b65827a0bb2842d9": "needs a manual update",
