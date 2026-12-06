@@ -2,7 +2,8 @@ name: codeMAX Sync
 
 # Every few hours: mirror upstream main to this fork's main, rebuild `codemax` from the latest
 # upstream stable tag plus .codemax/branches.txt, and start codemax-release.yml when that upstream
-# version has no codeMAX release yet. A failed run (usually a conflict) emails you; see CODEMAX.md.
+# version has no codeMAX release yet. A failed run (usually a conflict) emails you once per conflict;
+# see CODEMAX.md.
 
 on:
   schedule:
@@ -54,12 +55,49 @@ jobs:
 
       - name: Rebuild codemax
         id: sync
+        continue-on-error: true
         env:
           TAG: ${{ inputs.tag }}
         run: scripts/codemax/sync.sh --push ${TAG:+--tag "$TAG"}
 
+      # A conflict stays until you rebase, so only its first run fails (and emails); later runs
+      # that hit the same tag and branch commits pass with a warning.
+      - name: Check for an earlier report of this conflict
+        id: reported
+        if: ${{ steps.sync.outputs.conflict != '' }}
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/codemax-conflict
+          key: codemax-sync-conflict-${{ steps.sync.outputs.conflict }}
+          lookup-only: true
+
+      - name: Remember this conflict
+        if: ${{ steps.sync.outputs.conflict != '' && steps.reported.outputs.cache-hit != 'true' }}
+        env:
+          CONFLICT: ${{ steps.sync.outputs.conflict }}
+        run: echo "$CONFLICT" > "$RUNNER_TEMP/codemax-conflict"
+
+      - name: Save conflict marker
+        if: ${{ steps.sync.outputs.conflict != '' && steps.reported.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/codemax-conflict
+          key: codemax-sync-conflict-${{ steps.sync.outputs.conflict }}
+
+      - name: Report sync failure
+        if: ${{ steps.sync.outcome == 'failure' }}
+        env:
+          ALREADY_REPORTED: ${{ steps.reported.outputs.cache-hit == 'true' }}
+        run: |
+          if [[ "$ALREADY_REPORTED" == "true" ]]; then
+            echo "::warning::Same conflict as an earlier failed run, which already emailed you. Rebase the branch named in the log above to clear it."
+            exit 0
+          fi
+          exit 1
+
       # Upstream adds workflows that would run on its paid runners; keep only codemax-* active.
       - name: Disable upstream workflows
+        if: ${{ steps.sync.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -68,7 +106,7 @@ jobs:
             while read -r id; do gh workflow disable "$id" --repo "$GITHUB_REPOSITORY"; done
 
       - name: Start release if this version is new
-        if: ${{ github.event_name == 'schedule' || inputs.release }}
+        if: ${{ steps.sync.outcome == 'success' && (github.event_name == 'schedule' || inputs.release) }}
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.sync.outputs.version }}

@@ -48,7 +48,9 @@ because codeMAX uses upstream's exact version numbers. To try something immediat
 
 **When a sync fails (conflict):** you get an email about the failed run. The log names the branch and
 the exact `git rebase --onto` command. Rebase that branch onto the new tag, resolve, push, and re-run
-**codeMAX Sync** (Actions tab → Run workflow). `git rerere` is enabled, so a resolution is reused.
+**codeMAX Sync** (Actions tab → Run workflow). `git rerere` is enabled locally, so your next rebase
+reuses a resolution; CI starts fresh each run and cannot. Each conflict (tag plus branch commits)
+emails once; later runs that hit it pass with a warning, about a week at most.
 
 ## How it stays separate from T3 Code
 

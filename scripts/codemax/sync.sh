@@ -7,7 +7,8 @@
 #   scripts/codemax/sync.sh --tag v0.1.7    # rebuild from a specific upstream tag
 #   scripts/codemax/sync.sh --push          # also push `codemax` and mirror upstream main to origin/main
 #
-# Outputs `version`, `tag` and `changed` to $GITHUB_OUTPUT when run in GitHub Actions.
+# Outputs `version`, `tag` and `changed` to $GITHUB_OUTPUT when run in GitHub Actions, or
+# `conflict` (the tag plus each applied branch's commit) when a branch does not apply.
 set -euo pipefail
 
 UPSTREAM_URL="https://github.com/pingdotgg/t3code.git"
@@ -60,18 +61,22 @@ cleanup() {
 trap cleanup EXIT
 git worktree add --quiet --detach "$worktree" "$tag"
 
+fingerprint="$tag"
+
 while IFS= read -r line; do
   branch="${line%%#*}"
   branch="$(echo "$branch" | xargs)"
   [[ -n "$branch" ]] || continue
   ref="origin/$branch"
   git rev-parse --verify -q "$ref^{commit}" > /dev/null || die "branch '$branch' is not on origin. Push it first."
+  fingerprint+="-$(git rev-parse --short=12 "$ref")"
   base="$(git merge-base "$ref" upstream/main)"
   count="$(git rev-list --count --no-merges "$base..$ref")"
   echo "  applying $branch ($count commits)"
   ((count > 0)) || continue
   if ! git -C "$worktree" cherry-pick --empty=drop --no-merges "$base..$ref" > /dev/null; then
     conflicted="$(git -C "$worktree" diff --name-only --diff-filter=U | sed 's/^/    /')"
+    output conflict "$fingerprint"
     die "$branch does not apply cleanly on $tag. Conflicting files:
 $conflicted
 Fix it by rebasing the branch onto the tag, resolving, and pushing:
